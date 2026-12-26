@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://3428134963-dot.github.io/weekend-roam/sitemap.xml
