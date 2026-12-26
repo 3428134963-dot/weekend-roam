@@ -19,7 +19,7 @@ https://3428134963-dot.github.io/weekend-roam/
 
 也可以直接把仓库克隆或下载到本地，双击 `index.html`。
 
-如果要在页面里使用「说出变化」的麦克风语音识别，建议通过本地服务器打开（浏览器通常要求 `localhost` 或 HTTPS）：
+在线地址已经通过 HTTPS 提供，因此可以直接在页面里使用「说出变化」的麦克风语音识别。本地预览时，建议通过 `localhost` 打开：
 
 ```powershell
 cd weekend-roam
@@ -64,14 +64,27 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ```text
 weekend-roam/
-├─ index.html           页面结构与内联 SVG 图标/插画
+├─ index.html           页面结构、内联 SVG 图标/插画与发布元数据
 ├─ styles.css           全部视觉样式、响应式、低数据与减弱动效模式
 ├─ app.js               数据、方案重排引擎、语音、协作、状态与本地化逻辑
+├─ og-cover.jpg         1200 × 630 社交分享封面
 ├─ preview-desktop.png  桌面端整页预览
+├─ robots.txt           搜索引擎抓取规则
+├─ sitemap.xml          站点地图
+├─ .nojekyll            让 GitHub Pages 按静态文件直接发布
 └─ README.md
 ```
 
 默认状态保存在 `localStorage` 的 `roam-weekend-v1` 键下。
+
+## 发布
+
+- 托管：GitHub Pages
+- 仓库：`3428134963-dot/weekend-roam`（public）
+- 发布源：`main` 分支根目录
+- 站点地址：<https://3428134963-dot.github.io/weekend-roam/>
+- 更新：把文件推送到 `main` 后，GitHub Pages 会自动重新构建
+- 已配置：HTTPS、canonical、Open Graph / Twitter Card、JSON-LD、`robots.txt`、`sitemap.xml`
 
 ## 实现细节
 
