@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e4b3b">
+  <meta name="description" content="漫游 ROAM：一个把行程、地图、天气、票务、订单、协作创作与主观状态接在一起的周末动态规划网页原型。">
+  <meta name="robots" content="index,follow">
+  <title>漫游 ROAM · 让周末随变化改道</title>
+  <link rel="canonical" href="https://3428134963-dot.github.io/weekend-roam/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="漫游 ROAM">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="漫游 ROAM · 让周末随变化改道">
+  <meta property="og:description" content="把行程、地图、天气、票务和订单接成一条会呼吸的线；变化来了，路线自己让一让，语音会跟着自动播报。">
+  <meta property="og:url" content="https://3428134963-dot.github.io/weekend-roam/">
+  <meta property="og:image" content="https://3428134963-dot.github.io/weekend-roam/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="漫游 ROAM 周末动态规划页面预览">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="漫游 ROAM · 让周末随变化改道">
+  <meta name="twitter:description" content="一个把变化、协作、主观状态与海外本地化学习放在同一张桌面上的周末网页原型。">
+  <meta name="twitter:image" content="https://3428134963-dot.github.io/weekend-roam/og-cover.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e4b3b'/%3E%3Cpath d='M15 43c8-2 8-14 16-15s8-7 17-7' fill='none' stroke='%23efbe57' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='21' r='5' fill='%23df6845'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "漫游 ROAM",
+      "url": "https://3428134963-dot.github.io/weekend-roam/",
+      "description": "连接行程、地图、天气、票务、订单，并包含协作创作、主观行为追踪与海外本地化学习的周末动态规划网页。",
+      "inLanguage": "zh-CN"
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261226g">
+</head>
+<body>
+  <a class="skip-link" href="#planner">跳到周末行程</a>
+  <noscript>
+    <div class="noscript-note">这个交互原型需要开启 JavaScript，才能体验动态重排、语音播报与自动追踪。</div>
+  </noscript>
+
+  <!-- 内联图标库：整页零外部请求，离线也可用 -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h4a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-partly" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 2v1.5M3.2 4.2l1 1M2 9h1.5M10.5 20a4 4 0 0 1 .5-8 5.4 5.4 0 0 1 10.2 2.7A2.8 2.8 0 0 1 20 20h-9.5Z"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M18 17H7a4.2 4.2 0 0 1-.8-8.3 5.7 5.7 0 0 1 11 1.6A3.4 3.4 0 0 1 18 17Z"/><path d="m8 20 .8-1.6M12 20l.8-1.6M16 20l.8-1.6"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H7a4.5 4.5 0 0 1-.8-8.9 6 6 0 0 1 11.6 1.8A3.6 3.6 0 0 1 17.5 19Z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h15A1.5 1.5 0 0 1 21 8.5v2a1.5 1.5 0 0 0 0 3v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a1.5 1.5 0 0 0 0-3v-2Z"/><path d="M14 8v1.2M14 11.4v1.2M14 14.6V16"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21M8 21h8"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8 11h8M8 15h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 8.5A2 2 0 0 0 6.8 21h10.4a2 2 0 0 0 1.8-3.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.8a5 5 0 0 0-7.1 0L12 7.5l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.1a5 5 0 0 0 0-7.1Z"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 4-2.8M15 10.1a10 10 0 0 1 4 2.4M8.5 16a5 5 0 0 1 2-1.3M13.7 15.1a5 5 0 0 1 1.8.9M3 3l18 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 3v5h5"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="11" rx="2"/><path d="M6 19h6M9 15v4M18 8h4v12h-4z"/></symbol>
+    <symbol id="i-course" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c3 2 7 2 10 0v-5M21 9v7"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M8 18v3M16 18v3M4 21h16M8 8h8M8 12h8M9 6h6"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h5l4.5 8M9 9l3 8h-6M14 9l1-3h3"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><path d="M9 3.8c1.7 0 2.2 1.5 2 3s-.9 1.8-2 1.5-2-1.4-2-2.7.6-1.8 2-1.8Z"/><path d="M7.8 9.5c2.1 0 3 1.6 2.8 3.7L10 16H7l-.8-3.5c-.3-1.6.4-3 1.6-3Z"/><path d="M16 10c1.6 0 2.4 1.2 2 2.8L17.2 17h-3l.1-4.4c.2-1.5.8-2.6 1.7-2.6Z"/><path d="M15.2 6.8c1.2 0 1.8.9 1.7 2.1"/></symbol>
+    <symbol id="i-boat" viewBox="0 0 24 24"><path d="M3 16h18l-3 5H6l-3-5Z"/><path d="M12 3v13M12 4l7 8h-7"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M6 3v7M3.5 3v4a2.5 2.5 0 0 0 5 0V3M6 10v11M15 3c3 1 4 4 4 7h-4V3ZM17 10v11"/></symbol>
+    <symbol id="i-tea" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c-1 1 1 2 0 3M12 3c-1 1 1 2 0 3"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></symbol>
+    <symbol id="i-museum" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5H3ZM5 10v8M9 10v8M15 10v8M19 10v8M3 21h18M3 18h18"/></symbol>
+    <symbol id="i-art" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.7-3l-.3-.5a1.6 1.6 0 0 1 1.4-2.4H19a2 2 0 0 0 2-2A9.9 9.9 0 0 0 12 3Z"/><circle cx="7.5" cy="11.5" r=".8" fill="currentColor" stroke="none"/><circle cx="10" cy="7.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.8" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-rest" viewBox="0 0 24 24"><path d="M4 12V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M3 17v-3a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3M5 17v3M19 17v3M6 12h12"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C11 4 4 9 4 16c0 2 1 4 4 4 7 0 12-7 12-16Z"/><path d="M4 20c3-5 7-8 12-10"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M21 10v4M7 10v4M11 10v4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2 4 2 4H5"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="漫游 ROAM 首页">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-route"></use></svg></span>
+        <span class="brand-copy"><strong>漫游</strong><small>ROAM / WEEKEND OS</small></span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="#planner">行程</a>
+        <a href="#collaboration">协作</a>
+        <a href="#state">状态</a>
+        <a href="#localization">本地化</a>
+      </nav>
+      <div class="topbar-tools">
+        <span class="env-badge" id="envBadge"><svg class="icon" id="envBadgeIcon"><use href="#i-wifi"></use></svg><span id="envBadgeText">在线</span></span>
+        <button class="voice-pill" id="voiceToggle" type="button" aria-pressed="true" title="自动朗读行程变化">
+          <span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="voiceToggleLabel">自动语音</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>WEEKEND, RECOMPOSED</p>
+          <h1 class="hero-title" id="heroTitle">周末，<br>是可以<em>改道</em>的留白。</h1>
+          <p class="hero-lead">把行程、地图、天气、票务和订单接成一条会呼吸的线。变化来了，路线自己让一让，语音会跟着自动播报。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#planner">打开这个周末 <svg class="icon"><use href="#i-arrow"></use></svg></a>
+            <button class="btn btn-text" id="heroSummaryBtn" type="button"><span class="play-disc" aria-hidden="true"><svg class="icon"><use href="#i-volume"></use></svg></span><span>听今日摘要</span></button>
+          </div>
+          <div class="hero-meta" aria-label="当前周末摘要">
+            <span><svg class="icon"><use href="#i-clock"></use></svg><span id="heroDateMeta">本周末</span></span>
+            <span><svg class="icon"><use href="#i-pin"></use></svg><span id="heroFirstStop">首站加载中</span></span>
+            <span><svg class="icon"><use href="#i-users"></use></svg><span id="heroStopMeta">2 人同行</span></span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="pass-stub" aria-hidden="true">
+            <span>WEEKEND PASS</span>
+            <strong>2 PAX</strong>
+            <small>FLEX / CANCEL ANYTIME</small>
+          </div>
+          <figure class="postcard" aria-label="周末路线明信片">
+            <div class="postcard-top">
+              <div>
+                <span class="postcard-kicker">WEEKEND POSTCARD</span>
+                <strong id="postcardTripName">杭州 · 西湖与龙井</strong>
+              </div>
+              <span class="postcard-no">No. 026</span>
+            </div>
+            <div class="postcard-scene">
+              <svg class="scene" viewBox="0 0 640 440" role="img" aria-label="湖光山色、塔与手划船的周末插画">
+                <defs>
+                  <linearGradient id="sceneSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f5d9a6"/>
+                    <stop offset=".55" stop-color="#f3e7ce"/>
+                    <stop offset="1" stop-color="#e8e7d5"/>
+                  </linearGradient>
+                  <linearGradient id="sceneLake" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#bad2d2"/>
+                    <stop offset="1" stop-color="#88acb1"/>
+                  </linearGradient>
+                  <linearGradient id="sceneHillBack" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c7ceb6"/>
+                    <stop offset="1" stop-color="#a6b399"/>
+                  </linearGradient>
+                  <linearGradient id="sceneHillFront" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#a8ba9c"/>
+                    <stop offset="1" stop-color="#7f9a83"/>
+                  </linearGradient>
+                  <linearGradient id="sceneMist" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#fff7e7" stop-opacity=".72"/>
+                    <stop offset=".5" stop-color="#fff7e7" stop-opacity=".2"/>
+                    <stop offset="1" stop-color="#fff7e7" stop-opacity=".62"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="440" fill="url(#sceneSky)"/>
+                <circle cx="500" cy="108" r="92" fill="#f2c66d" opacity=".16"/>
+                <circle cx="500" cy="108" r="57" fill="#efc167"/>
+                <g class="scene-birds" fill="none" stroke="#59694f" stroke-width="2" stroke-linecap="round">
+                  <path d="M360 92c7-7 13-7 20 0M384 77c5-5 10-5 15 0M420 104c6-6 11-6 17 0"/>
+                </g>
+                <path d="M0 250C80 220 130 226 182 196c50-28 88-6 128-26 55-28 110-10 148 12 52 30 112 10 182 38v220H0Z" fill="url(#sceneHillBack)"/>
+                <path d="M0 310c70-36 122-30 170-58 50-29 90-6 138-18 57-14 94 4 148 2 74-4 118 16 184 12v192H0Z" fill="url(#sceneHillFront)"/>
+                <path d="M0 322c106-22 208-8 304-22 116-16 211 1 336-14v154H0Z" fill="url(#sceneLake)"/>
+                <g class="scene-pagoda" transform="translate(150 174)">
+                  <path d="M-28 84H28" stroke="#3f5747" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M-16 80V52h32v28" fill="#6f8872"/>
+                  <path d="M-24 52h48l-10-10h-28Z" fill="#344c3e"/>
+                  <path d="M-12 42V22h24v20" fill="#7d947d"/>
+                  <path d="M-19 22h38l-8-8h-22Z" fill="#344c3e"/>
+                  <path d="M-7 14V0h14v14" fill="#8b9e86"/>
+                  <path d="M-12 0h24l-6-6h-12Z" fill="#344c3e"/>
+                  <path d="M0-6V-18" stroke="#344c3e" stroke-width="2"/>
+                </g>
+                <path d="M0 300c80-10 160-2 240-8 130-9 260-12 400-5v30c-140-6-270-3-400 6-80 5-160-1-240 7Z" fill="url(#sceneMist)"/>
+                <g class="scene-reflection" stroke="#f6d99e" stroke-linecap="round" opacity=".55">
+                  <path d="M462 321h78" stroke-width="5"/>
+                  <path d="M450 334h102" stroke-width="3"/>
+                  <path d="M476 347h50" stroke-width="2"/>
+                </g>
+                <g class="scene-bridge">
+                  <path d="M512 332c30-31 72-31 102 0" fill="none" stroke="#f0e5cc" stroke-width="9"/>
+                  <path d="M512 332c30-31 72-31 102 0" fill="none" stroke="#c4b89d" stroke-width="2"/>
+                  <path d="M526 304v29M600 304v29M512 332h102" fill="none" stroke="#c4b89d" stroke-width="2"/>
+                </g>
+                <g class="scene-boat" transform="translate(348 356)">
+                  <path d="M-55 0c25 17 86 17 110 0-14 22-96 22-110 0Z" fill="#253f34"/>
+                  <path d="M-10 0v-38M8 0v-32" stroke="#6d6048" stroke-width="2"/>
+                  <path d="M-6-33 33-14h-39Z" fill="#f8f0dd" opacity=".92"/>
+                  <circle cx="16" cy="-37" r="4" fill="#d38a59"/>
+                  <path d="M-38 6c-9 5-18 4-30 1" fill="none" stroke="#e9dcc1" stroke-width="2"/>
+                </g>
+                <g class="scene-trees" transform="translate(38 344)">
+                  <path d="M28 100V46M62 100V58M0 100V70" stroke="#3a4d3d" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="28" cy="32" r="28" fill="#486447"/>
+                  <circle cx="61" cy="45" r="22" fill="#587354"/>
+                  <circle cx="5" cy="58" r="18" fill="#587354"/>
+                </g>
+                <g class="scene-reeds" fill="none" stroke="#4d614c" stroke-width="2" stroke-linecap="round">
+                  <path d="M586 440c-2-40 4-76 12-108M600 440c3-38 12-70 26-94M616 440c-4-30-2-58 8-82"/>
+                  <path d="M594 382c8-4 16-5 24-3M612 394c8-4 14-4 22-1"/>
+                </g>
+              </svg>
+              <span class="scene-caption">Weekend · in soft light</span>
+              <span class="postcard-stamp" aria-hidden="true"><span>ROAM</span><b>026</b></span>
+            </div>
+            <figcaption class="postcard-caption">
+              <div class="postcard-caption-row">
+                <span class="postcard-date" id="postcardDate">12.26 — 12.27</span>
+                <span class="postcard-meta" id="postcardMeta">2 天 · 5 站</span>
+              </div>
+              <div class="postcard-weather">
+                <span class="postcard-weather-icon" id="postcardWeatherIcon" aria-hidden="true"><svg class="icon"><use href="#i-partly"></use></svg></span>
+                <span id="postcardWeather">晴间多云 · 19°</span>
+              </div>
+            </figcaption>
+            <div class="postcard-note"><span></span><em>给变化留一点位置，周末就会自己长出来。</em></div>
+          </figure>
+          <div class="voice-float" aria-hidden="true"><span class="live-dot"></span><span id="voiceFloatText">语音跟随变化 · 自动播报</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section planner-section" id="planner" aria-labelledby="plannerTitle">
+      <div class="shell">
+        <header class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow"><span class="eyebrow-no">01</span> DYNAMIC ITINERARY</p>
+            <h2 id="plannerTitle">一张随时准备改道的周末。</h2>
+            <p class="section-lead">天气、票务、交通和体力，任意一个变量变化，都会触发重排、退改和语音播报。你不必盯着五个 App。</p>
+          </div>
+          <div class="section-head-side">
+            <div class="mini-stat"><strong id="heroHandledStat">0</strong><span>次变化已处理</span></div>
+            <div class="mini-stat"><strong id="plannerStopStat">5</strong><span>个停靠点</span></div>
+          </div>
+        </header>
+
+        <div class="planner-toolbar">
+          <div class="trip-switch" id="tripSwitch" role="group" aria-label="选择目的地"></div>
+          <div class="guard-status">
+            <span class="status-beacon" aria-hidden="true"></span>
+            <span>动态守护中</span>
+            <span class="guard-count" id="guardCount">0 次变化</span>
+          </div>
+        </div>
+
+        <div class="planner-grid">
+          <article class="card map-card" id="mapCard" aria-label="动态路线地图"></article>
+          <article class="card itinerary-card" id="itineraryCard" aria-label="今日行程"></article>
+          <article class="card weather-card" id="weatherCard" aria-label="天气"></article>
+          <article class="card tickets-card" id="ticketsCard" aria-label="电子票夹"></article>
+          <article class="card orders-card" id="ordersCard" aria-label="订单账本"></article>
+          <article class="card guard-card" id="guardCard" aria-label="变化驾驶舱"></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collab-section" id="collaboration" aria-labelledby="collabTitle">
+      <div class="shell">
+        <header class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow"><span class="eyebrow-no">02</span> CO-CREATE</p>
+            <h2 id="collabTitle">把讨论、资料和实验，<br>连成同一个作品。</h2>
+            <p class="section-lead">一个会随天气和体力改道的城市漫步手册项目。讨论留下观点，资料补上证据，实验验证判断，成果接住下一步。</p>
+          </div>
+          <div class="section-head-side">
+            <div class="project-badge"><span class="status-beacon status-beacon--coral" aria-hidden="true"></span><span>《周末漫游志》</span><strong>Vol.03</strong></div>
+          </div>
+        </header>
+
+        <div class="collab-grid">
+          <article class="card project-card" id="projectCard" aria-label="协作项目"></article>
+          <aside class="card summary-card" id="collabSummary" aria-label="项目信息总结"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section state-section" id="state" aria-labelledby="stateTitle">
+      <div class="shell">
+        <header class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow"><span class="eyebrow-no">03</span> SUBJECTIVE SIGNALS</p>
+            <h2 id="stateTitle">路线不只算距离，<br>也算你的状态。</h2>
+            <p class="section-lead">记录能量、人群耐受与此刻心情，让安排跟着人走，而不是人追着安排。所有判断只回到这趟周末本身。</p>
+          </div>
+          <div class="section-head-side">
+            <div class="privacy-note"><svg class="icon"><use href="#i-shield"></use></svg><span>本机记录 · 不同步云端</span></div>
+          </div>
+        </header>
+        <div class="state-grid">
+          <article class="card checkin-card" id="checkinCard" aria-label="此刻状态打卡"></article>
+          <article class="card pulse-card" id="pulseCard" aria-label="能量轨迹"></article>
+          <article class="card insight-card" id="insightCard" aria-label="自动观察"></article>
+          <article class="card behavior-card" id="behaviorCard" aria-label="主观行为轨迹"></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section local-section" id="localization" aria-labelledby="localTitle">
+      <div class="local-decor" aria-hidden="true">
+        <svg viewBox="0 0 720 720"><circle cx="360" cy="360" r="240"/><ellipse cx="360" cy="360" rx="104" ry="240"/><path d="M120 360h480M160 230h400M160 490h400"/></svg>
+      </div>
+      <div class="shell">
+        <header class="section-head section-head--light">
+          <div class="section-head-main">
+            <p class="eyebrow"><span class="eyebrow-no">04</span> LOCAL LEARNING</p>
+            <h2 id="localTitle">到了当地，<br>学习，也说当地的语言。</h2>
+            <p class="section-lead">语言、课程、设备和网络，四处一起适配。先把你放进当地的一天，再把知识放进来。</p>
+          </div>
+          <div class="section-head-side">
+            <div class="language-beacon"><svg class="icon"><use href="#i-globe"></use></svg><span>LOCAL ADAPTATION</span></div>
+          </div>
+        </header>
+
+        <div class="local-switch" id="localSwitch" role="group" aria-label="选择学习目的地"></div>
+        <div class="local-context" id="localContext"></div>
+
+        <div class="local-grid">
+          <article class="card local-card local-language-card" id="languageCard" aria-label="当地语言学习"></article>
+          <article class="card local-card local-course-card" id="courseCard" aria-label="课程节奏适配"></article>
+          <article class="card local-card local-device-card" id="deviceCard" aria-label="设备适配"></article>
+          <article class="card local-card local-network-card" id="networkCard" aria-label="网络适配"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--light" href="#top" aria-label="回到顶部">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-route"></use></svg></span>
+          <span class="brand-copy"><strong>漫游</strong><small>ROAM / WEEKEND OS</small></span>
+        </a>
+        <p>一个把变化、协作和人的状态放在同一张桌面上的网页原型。愿每个周末，都保留一点临时起意的余地。</p>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">EXPLORE</span>
+        <a href="#planner">动态行程</a>
+        <a href="#collaboration">协作创作</a>
+        <a href="#state">主观状态</a>
+        <a href="#localization">本地化学习</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">VOICE</span>
+        <p>浏览器原生语音合成。变化触发自动播报；「说出变化」使用语音识别，需要麦克风授权。</p>
+        <button class="footer-link-button" id="footerVoiceBtn" type="button">听一段当前方案</button>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">DATA</span>
+        <p>天气、票务、订单、协作内容均为本地模拟数据，不会产生真实交易。行为记录只保存在当前浏览器。</p>
+        <button class="footer-link-button" data-action="clear-data" type="button">清除本机记录</button>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>ROAM prototype · 2026</span>
+      <span>ZERO EXTERNAL REQUESTS / OFFLINE READY</span>
+    </div>
+  </footer>
+
+  <aside class="voice-dock" id="voiceDock" aria-live="polite" aria-atomic="true">
+    <span class="voice-dock-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <div class="voice-dock-copy">
+      <span class="voice-dock-kicker">ROAM VOICE</span>
+      <p id="voiceDockText">轻触页面，开始听我说话。</p>
+    </div>
+    <button class="voice-dock-stop" id="voiceStop" type="button" aria-label="停止播报"><svg class="icon"><use href="#i-stop"></use></svg></button>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261226g"></script>
+</body>
+</html>
